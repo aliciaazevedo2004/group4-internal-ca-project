@@ -110,7 +110,7 @@ The script displays PASS/FAIL results. Test evidence is stored in `tests/evidenc
 
 ## Internal API Verification
 
-Verify the API over HTTPS :
+Verify the API over HTTPS (bash):
 
 ```bash
 curl --noproxy '*' \
