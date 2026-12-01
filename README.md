@@ -92,7 +92,7 @@ openssl verify -CAfile ca/rootCA.crt ca/api/api.crt
 | Test 2 — Legitimate HTTPS Wiki | Verify trusted certificate | Connection succeeds |
 | Test 3 — Fake HTTPS Wiki | Reject untrusted certificate | Curl error 60 |
 
-Start these servers in separate terminals:
+Start these servers in separate powershell terminals:
 
 ```bash
 python3 tests/fake_http_wiki.py
@@ -100,7 +100,7 @@ python3 -m services.main wiki --mode https
 python3 tests/fake_https_wiki.py
 ```
 
-Run the automated tests:
+Run the automated tests (bash):
 
 ```bash
 bash tests/security_tests.sh
