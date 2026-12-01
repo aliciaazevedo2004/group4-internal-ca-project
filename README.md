@@ -64,7 +64,7 @@ For detailed instructions, see [ca/README.md](ca/README.md).
 | Fake HTTP Wiki | 8081 | — |
 | Fake HTTPS Wiki | — | 9443 |
 
-Start the legitimate HTTPS services in separate terminals:
+Start the legitimate HTTPS services in separate powershell terminals:
 
 ```bash
 python3 -m services.main wiki --mode https
@@ -110,10 +110,11 @@ The script displays PASS/FAIL results. Test evidence is stored in `tests/evidenc
 
 ## Internal API Verification
 
-Verify the API over HTTPS:
+Verify the API over HTTPS :
 
 ```bash
 curl --noproxy '*' \
+  --ssl-no-revoke \
   --resolve api.internal.local:8444:127.0.0.1 \
   --cacert ca/rootCA.crt \
   https://api.internal.local:8444/health
